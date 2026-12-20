@@ -99,7 +99,7 @@ declare -A seen=()
 declare -A groups=()
 
 # Читаем файл построчно и группируем нормализованные слова.
-while IFS= read -r line; do
+while IFS= read -r line || [[ -n "$line" ]]; do
     for raw in $line; do
         word="${raw,,}"
         word="${word//[^[:alpha:]]/}"
